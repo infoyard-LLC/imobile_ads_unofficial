@@ -1,6 +1,6 @@
-# imobile_ads_unofficial_example
+# flutter_imobile_bridge_example
 
-Demonstrates how to use the imobile_ads_unofficial plugin.
+Demonstrates how to use the flutter_imobile_bridge plugin.
 
 ## Getting Started
 

@@ -3,7 +3,7 @@ import UIKit
 import XCTest
 
 
-@testable import imobile_ads_unofficial
+@testable import flutter_imobile_bridge
 
 // This demonstrates a simple unit test of the Swift portion of this plugin's implementation.
 //

@@ -1,12 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:imobile_ads_unofficial/imobile_ads_unofficial.dart';
+import 'package:flutter_imobile_bridge/flutter_imobile_bridge.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const MethodChannel channel =
-      MethodChannel('jp.infoyard.imobile_ads_unofficial/channel');
+      MethodChannel('jp.infoyard.flutter_imobile_bridge/channel');
 
   final List<MethodCall> log = <MethodCall>[];
 

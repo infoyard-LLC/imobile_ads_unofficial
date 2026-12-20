@@ -1,4 +1,4 @@
-group = "jp.infoyard.imobile_ads_unofficial"
+group = "jp.infoyard.flutter_imobile_bridge"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -46,12 +46,12 @@ if (imobileSdkJar == null) {
         "i-mobile Android SDK was not found. " +
         "Copy imobileSdkAds.jar to <your Flutter app>/android/app/libs/imobileSdkAds.jar, " +
         "or set -PimobileSdkJar=/absolute/path/imobileSdkAds.jar. " +
-        "The SDK is not distributed with imobile_ads_unofficial."
+        "The SDK is not distributed with flutter_imobile_bridge."
     )
 }
 
 android {
-    namespace = "jp.infoyard.imobile_ads_unofficial"
+    namespace = "jp.infoyard.flutter_imobile_bridge"
     compileSdk = 36
 
     compileOptions {

@@ -1,4 +1,4 @@
-# imobile_ads_unofficial
+# flutter_imobile_bridge
 
 > **注意:** 本パッケージは非公式です。株式会社アイモバイル（i-mobile Co., Ltd.）とは関係なく、同社による保証・承認・サポートもありません。
 
@@ -11,7 +11,7 @@ Flutter から i-mobile 広告を利用するための非公式プラグイン�
 
 ## 重要: ネイティブ SDK は同梱されていません
 
-`imobile_ads_unofficial` は i-mobile のネイティブ SDK を再配布しません。利用者自身が i-mobile の公式配布元から SDK を取得し、利用条件を確認したうえでアプリ側へ配置してください。
+`flutter_imobile_bridge` は i-mobile のネイティブ SDK を再配布しません。利用者自身が i-mobile の公式配布元から SDK を取得し、利用条件を確認したうえでアプリ側へ配置してください。
 
 プラグインの GitHub リポジトリや pub.dev パッケージへ、次のファイルをコミット・同梱しないでください。
 
@@ -32,7 +32,7 @@ Web、macOS、Windows、Linux には対応していません。
 
 ```yaml
 dependencies:
-  imobile_ads_unofficial: ^0.0.2
+  flutter_imobile_bridge: ^0.0.2
 ```
 
 ```bash
@@ -144,7 +144,7 @@ cd ..
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:imobile_ads_unofficial/imobile_ads_unofficial.dart';
+import 'package:flutter_imobile_bridge/flutter_imobile_bridge.dart';
 
 const publisherId = 'publisherId';
 const mediaId = 'mediaId';

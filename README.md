@@ -1,4 +1,4 @@
-# imobile_ads_unofficial
+# flutter_imobile_bridge
 
 > **Note:** This is an unofficial package. It is not affiliated with, endorsed by, or supported by i-mobile Co., Ltd.
 
@@ -11,7 +11,7 @@ An unofficial Flutter plugin for i-mobile ads on Android and iOS.
 
 ## Important: native SDK binaries are not bundled
 
-`imobile_ads_unofficial` does not redistribute the proprietary i-mobile native SDK. Each user must obtain the SDK directly from i-mobile, review the applicable terms, and install it in the consuming app.
+`flutter_imobile_bridge` does not redistribute the proprietary i-mobile native SDK. Each user must obtain the SDK directly from i-mobile, review the applicable terms, and install it in the consuming app.
 
 Never commit or publish these files in this plugin repository or its pub.dev archive:
 
@@ -32,7 +32,7 @@ Web, macOS, Windows, and Linux are not supported.
 
 ```yaml
 dependencies:
-  imobile_ads_unofficial: ^0.0.2
+  flutter_imobile_bridge: ^0.0.2
 ```
 
 ```bash
@@ -136,7 +136,7 @@ Valid `publisherId`, `mediaId`, and `spotId` values issued by i-mobile are requi
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:imobile_ads_unofficial/imobile_ads_unofficial.dart';
+import 'package:flutter_imobile_bridge/flutter_imobile_bridge.dart';
 
 const publisherId = 'publisherId';
 const mediaId = 'mediaId';

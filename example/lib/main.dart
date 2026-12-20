@@ -1,5 +1,6 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:imobile_ads_unofficial/imobile_ads_unofficial.dart';
+import 'package:flutter_imobile_bridge/flutter_imobile_bridge.dart';
 
 String publisherId = 'publisherId';
 String mediaId = 'mediaId';

@@ -1,5 +1,6 @@
 ## 0.0.2
 
+- Renamed the package to `flutter_imobile_bridge` for publication under a new pub.dev package name.
 - Removed bundled proprietary i-mobile SDK binaries.
 - Native i-mobile SDKs are now supplied by the consuming application.
 - Added Android and iOS native SDK placement instructions.

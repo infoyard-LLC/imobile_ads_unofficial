@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
-import 'package:imobile_ads_unofficial/ad_event.dart';
+import 'package:flutter_imobile_bridge/ad_event.dart';
 
-export 'package:imobile_ads_unofficial/ad_event.dart';
-export 'package:imobile_ads_unofficial/mobile_ad_widget.dart';
+export 'package:flutter_imobile_bridge/ad_event.dart';
+export 'package:flutter_imobile_bridge/mobile_ad_widget.dart';
 
 // TODO: 現状の作り上複数広告を同時に出せない
 
 class MobileAdNetwork {
   static const MethodChannel _method = MethodChannel(
-    'jp.infoyard.imobile_ads_unofficial/channel',
+    'jp.infoyard.flutter_imobile_bridge/channel',
   );
   static const EventChannel _events = EventChannel(
-    'jp.infoyard.imobile_ads_unofficial/events',
+    'jp.infoyard.flutter_imobile_bridge/events',
   );
 
   static Future<void> initialize({
