@@ -1,4 +1,4 @@
-package jp.infoyard.imobile_ads_unofficial
+package jp.infoyard.flutter_imobile_bridge
 
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel

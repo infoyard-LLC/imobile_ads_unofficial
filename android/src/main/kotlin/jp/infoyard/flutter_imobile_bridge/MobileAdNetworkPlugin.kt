@@ -1,4 +1,4 @@
-package jp.infoyard.imobile_ads_unofficial
+package jp.infoyard.flutter_imobile_bridge
 
 import android.app.Activity
 import android.content.Context
@@ -67,10 +67,10 @@ class MobileAdNetworkPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     private val tag = "AdDebug"
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        methodChannel = MethodChannel(binding.binaryMessenger, "jp.infoyard.imobile_ads_unofficial/channel")
+        methodChannel = MethodChannel(binding.binaryMessenger, "jp.infoyard.flutter_imobile_bridge/channel")
         methodChannel.setMethodCallHandler(this)
 
-        eventChannel = EventChannel(binding.binaryMessenger, "jp.infoyard.imobile_ads_unofficial/events")
+        eventChannel = EventChannel(binding.binaryMessenger, "jp.infoyard.flutter_imobile_bridge/events")
         eventChannel.setStreamHandler(object : EventChannel.StreamHandler {
             override fun onListen(args: Any?, sink: EventChannel.EventSink) { setSink(sink) }
             override fun onCancel(args: Any?) { setSink(null) }

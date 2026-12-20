@@ -1,4 +1,4 @@
-package jp.infoyard.imobile_ads_unofficial_example
+package jp.infoyard.flutter_imobile_bridge_example
 
 import io.flutter.embedding.android.FlutterActivity
 

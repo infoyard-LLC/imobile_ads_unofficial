@@ -1,5 +1,5 @@
 Pod::Spec.new do |s|
-  s.name = 'imobile_ads_unofficial'
+  s.name = 'flutter_imobile_bridge'
   s.version = '0.0.2'
   s.summary = 'Unofficial Flutter plugin for i-mobile ads (interstitial and banner).'
   s.description = <<-DESC

@@ -8,7 +8,7 @@ Pod::Spec.new do |s|
   s.name = 'ImobileSdkAds'
   s.version = '2.3.4'
   s.summary = 'Local wrapper for the official i-mobile iOS SDK.'
-  s.description = 'References an i-mobile SDK obtained directly by the app developer. The binary is not redistributed by imobile_ads_unofficial.'
+  s.description = 'References an i-mobile SDK obtained directly by the app developer. The binary is not redistributed by flutter_imobile_bridge.'
   s.homepage = 'https://sppartner.i-mobile.co.jp/sdk_download.aspx'
   s.license = { :type => 'Proprietary', :text => 'Use is governed by the terms supplied with the official i-mobile SDK.' }
   s.author = { 'i-mobile Co., Ltd.' => 'https://www.i-mobile.co.jp/' }

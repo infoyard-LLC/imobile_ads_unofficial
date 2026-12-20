@@ -35,11 +35,11 @@ public class MobileAdNetworkPlugin: MobileAdBaseDelegate, FlutterPlugin, Flutter
   static var eventSink: FlutterEventSink?
 
   public static func register(with registrar: FlutterPluginRegistrar) {
-    let methodChannel = FlutterMethodChannel(name: "jp.infoyard.imobile_ads_unofficial/channel", binaryMessenger: registrar.messenger())
+    let methodChannel = FlutterMethodChannel(name: "jp.infoyard.flutter_imobile_bridge/channel", binaryMessenger: registrar.messenger())
     let instance = MobileAdNetworkPlugin()
     registrar.addMethodCallDelegate(instance, channel: methodChannel)
 
-    let eventChannel = FlutterEventChannel(name: "jp.infoyard.imobile_ads_unofficial/events", binaryMessenger: registrar.messenger())
+    let eventChannel = FlutterEventChannel(name: "jp.infoyard.flutter_imobile_bridge/events", binaryMessenger: registrar.messenger())
     eventChannel.setStreamHandler(instance)
 
     let factory = AdViewFactory(messenger: registrar.messenger())
