@@ -22,9 +22,9 @@ Flutter から i-mobile 広告を利用するための非公式プラグイン�
 ## 対応環境
 
 - Android: `minSdk 24`、Java 17、Kotlin 2.2.x
-- iOS: 15.0 以上、CocoaPods
-- Dart SDK: `^3.10.4`
-- Flutter: `>=3.3.0`
+- iOS: 15.0 以上、Swift Package Manager（Flutter 3.44以降）または CocoaPods
+- Dart SDK: `^3.11.0`
+- Flutter: `>=3.41.0`（SwiftPM利用時は3.44以降を推奨）
 
 Web、macOS、Windows、Linux には対応していません。
 
@@ -32,7 +32,7 @@ Web、macOS、Windows、Linux には対応していません。
 
 ```yaml
 dependencies:
-  flutter_imobile_bridge: ^0.0.2
+  flutter_imobile_bridge: ^0.0.3
 ```
 
 ```bash
@@ -137,6 +137,33 @@ cd ..
 ```
 
 > SDK の利用条件上、リポジトリへの格納が認められていない場合は、アプリ側の `.gitignore` に `ios/Frameworks/ImobileSdkAds.xcframework/` を追加してください。
+
+### iOS — Swift Package Manager（Flutter 3.44以降）
+
+本プラグインは SwiftPM と CocoaPods の両方の構成を用意しています。
+**i-mobile のネイティブSDKは本プラグインに同梱・再配布しません。**
+
+1. Flutterで `flutter config --enable-swift-package-manager` を実行します。
+2. i-mobile公式からiOS SDKを取得し、ライセンス条件を確認します。
+3. 導入アプリが参照する本プラグイン（pub cache 等）内のスクリプトを実行します。
+
+```bash
+bash /path/to/flutter_imobile_bridge/scripts/setup_ios_sdk.sh /path/to/imobile_for_SP_app_iOS_SDK_x.x.x
+```
+
+これによりSDKを `ios/flutter_imobile_bridge/Frameworks/ImobileSdkAds.xcframework`
+に配置し、各スライスにアンブレラヘッダと `module.modulemap` を追加します。
+プラグインの配置先に書き込み権限が必要です。pub cache の更新後は再配置が必要になる場合があります。
+
+4. `flutter pub get` を実行し、Xcode または `flutter run` でアプリをビルドします。
+5. hibireco 等で既存の `tool/setup_imobile_ios_sdk.sh` を利用する場合、アプリ側から本スクリプトを呼び出せます。
+   そのアプリ側のスクリプトは本パッケージには含みません。
+
+**重要:** xcframeworkが無い状態ではSwiftPMのローカルbinaryTargetを解決できません。
+SwiftPMがiOS依存を解決する前にSDKを配置してください。
+従来のCocoaPods方式は上記Podfileの手順を引き続き使用します。
+公開前には配置済みのxcframeworkを削除したうえで、
+`bash tool/check_publish_contents.sh` と `dart pub publish --dry-run` を実施します。
 
 ## ID の設定と初期化
 
