@@ -62,3 +62,6 @@ example/pubspec.lock
 
 # Repository-only automation
 .github/
+.build/
+.swiftpm/
+ios/flutter_imobile_bridge/Frameworks/ImobileSdkAds.xcframework/

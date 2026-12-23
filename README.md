@@ -22,9 +22,9 @@ Never commit or publish these files in this plugin repository or its pub.dev arc
 ## Requirements
 
 - Android: minSdk 24, Java 17, Kotlin 2.2.x
-- iOS: 15.0+, CocoaPods
-- Dart SDK: `^3.10.4`
-- Flutter: `>=3.3.0`
+- iOS: 15.0+, Swift Package Manager (Flutter 3.44+) or CocoaPods
+- Dart SDK: `^3.11.0`
+- Flutter: `>=3.41.0` (Flutter 3.44+ recommended for SwiftPM)
 
 Web, macOS, Windows, and Linux are not supported.
 
@@ -32,7 +32,7 @@ Web, macOS, Windows, and Linux are not supported.
 
 ```yaml
 dependencies:
-  flutter_imobile_bridge: ^0.0.2
+  flutter_imobile_bridge: ^0.0.3
 ```
 
 ```bash
@@ -129,6 +129,37 @@ cd ..
 ```
 
 If the SDK terms prohibit committing the binary, add `ios/Frameworks/ImobileSdkAds.xcframework/` to the app repository's `.gitignore`.
+
+### iOS with Swift Package Manager (Flutter 3.44+)
+
+The plugin supports Swift Package Manager and CocoaPods. **The proprietary i-mobile SDK
+is not distributed.** SwiftPM requires the app developer to install the vendor-provided
+`ImobileSdkAds.xcframework` before the Xcode/Flutter iOS build resolves the package.
+
+1. Enable SwiftPM in the Flutter environment: `flutter config --enable-swift-package-manager`.
+2. Obtain the official i-mobile iOS SDK directly from i-mobile and review its terms.
+3. Run the script included in **this plugin** (the resolved plugin directory, e.g. in the pub cache):
+
+```bash
+bash /path/to/flutter_imobile_bridge/scripts/setup_ios_sdk.sh /path/to/imobile_for_SP_app_iOS_SDK_x.x.x
+```
+
+This copies the vendor binary into the local plugin directory at
+`ios/flutter_imobile_bridge/Frameworks/ImobileSdkAds.xcframework` and adds an umbrella
+header and `module.modulemap` in each framework slice. The SDK archive is never added to
+this repository or distributed through pub.dev. The destination plugin directory must be
+writable. If the pub cache is refreshed, the setup step may need to be repeated.
+
+4. Run `flutter pub get`, then build/run the consuming iOS app with Xcode or `flutter run`.
+5. For apps such as **hibireco**, an app-owned `tool/setup_imobile_ios_sdk.sh` may automate
+   step 3 by locating the installed plugin and calling its `scripts/setup_ios_sdk.sh`.
+   That app-owned script is not provided here.
+
+**Important:** SPM cannot resolve the local binary target while the xcframework is
+absent. This is intentional; run SDK setup *before* the first SPM-enabled iOS build.
+For CocoaPods, continue to follow the local `ImobileSdkAds` Podfile instructions above.
+Before contributing or publishing a new plugin version, remove the locally installed
+xcframework, then run `bash tool/check_publish_contents.sh` and `dart pub publish --dry-run`.
 
 ## Initialize
 

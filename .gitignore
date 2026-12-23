@@ -62,3 +62,6 @@ example/ios/Flutter/flutter_export_environment.sh
 example/ios/Runner/GeneratedPluginRegistrant.h
 example/ios/Runner/GeneratedPluginRegistrant.m
 example/pubspec.lock
+.build/
+.swiftpm/
+ios/flutter_imobile_bridge/Frameworks/ImobileSdkAds.xcframework/

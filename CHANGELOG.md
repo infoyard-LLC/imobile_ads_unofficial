@@ -1,3 +1,11 @@
+## 0.0.3
+
+- Added a Swift Package Manager manifest and local vendor SDK setup helper for iOS.
+- Retained CocoaPods integration using shared Swift sources and the privacy manifest.
+- Updated documentation and minimum Flutter/Dart SDK constraints for FlutterFramework.
+- Kept proprietary i-mobile SDK binaries excluded from Git and pub.dev packages.
+- Requires macOS/Xcode integration testing before release.
+
 ## 0.0.2
 
 - Renamed the package to `flutter_imobile_bridge` for publication under a new pub.dev package name.
