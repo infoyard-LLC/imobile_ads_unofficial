@@ -1,3 +1,9 @@
+## 0.0.4
+
+- Added dartdoc comments for all public Dart APIs and libraries.
+- Enabled the `public_member_api_docs` lint rule to prevent regressions.
+- Documentation-only release; no API, runtime, or native SDK behavior changes.
+
 ## 0.0.3
 
 - Added a Swift Package Manager manifest and local vendor SDK setup helper for iOS.

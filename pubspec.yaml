@@ -1,6 +1,6 @@
 name: flutter_imobile_bridge
 description: Flutter plugin for displaying i-mobile interstitial and banner ads on Android and iOS.
-version: 0.0.3
+version: 0.0.4
 homepage: https://github.com/infoyard-LLC/imobile_ads_unofficial
 repository: https://github.com/infoyard-LLC/imobile_ads_unofficial
 issue_tracker: https://github.com/infoyard-LLC/imobile_ads_unofficial/issues
