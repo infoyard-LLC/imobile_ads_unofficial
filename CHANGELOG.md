@@ -1,3 +1,12 @@
+## 0.0.5
+
+- Updates the minimum supported SDK version to Flutter 3.44/Dart 3.12.
+- Migrates to built-in Kotlin.
+- Removes direct application of KGP from the Android plugin and example; retains legacy-mode support through Flutter.
+- Updates the Android example to AGP 9.1.1, Gradle 9.3.1, and built-in Kotlin.
+- Documents Android toolchain requirements and compatibility modes in English and Japanese.
+- No changes to public Dart APIs, iOS integrations, or proprietary SDK distribution policy.
+
 ## 0.0.4
 
 - Added dartdoc comments for all public Dart APIs and libraries.

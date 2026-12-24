@@ -19,12 +19,28 @@ Flutter から i-mobile 広告を利用するための非公式プラグイン�
 - `ImobileSdkAds.xcframework`
 - i-mobile SDK の ZIP、サンプル一式、その他の配布アーカイブ
 
-## 対応環境
+## v0.0.5 の必要環境と互換性
 
-- Android: `minSdk 24`、Java 17、Kotlin 2.2.x
-- iOS: 15.0 以上、Swift Package Manager（Flutter 3.44以降）または CocoaPods
-- Dart SDK: `^3.11.0`
-- Flutter: `>=3.41.0`（SwiftPM利用時は3.44以降を推奨）
+- **Flutter:** `>=3.44.0`
+- **Dart:** `^3.12.0`（Dart 3.12以上、4.0未満）
+- **Android:** `minSdk 24`、JDK 17以上、Java/KotlinのJVMターゲット17
+- **iOS:** iOS 15.0以上、Swift Package ManagerまたはCocoaPods（従来どおり）
+- **ネイティブSDK:** i-mobile公式Android/iOS SDKは利用者が別途取得・配置（本パッケージには同梱しません）
+
+### AndroidのBuilt-in Kotlin互換性
+
+Exampleでは従来のAGP DSLとの互換性を維持するため、`android.newDsl=false` も設定しています。この設定は `android.builtInKotlin=true` とは独立しています。
+
+| アプリ側の設定 | Flutter | Androidビルド要件 |
+| --- | --- | --- |
+| `android.builtInKotlin=false`（従来互換モード） | 3.44以降 | アプリのFlutterバージョンと互換性のあるAGP/Gradle/KGPの組み合わせ。従来方式のKGP適用はFlutter側で管理します。 |
+| `android.builtInKotlin=true`（Built-in Kotlin） | 3.47以降 | AGP 9以上と対応するGradle。アプリと他のプラグインもBuilt-in Kotlinに対応している必要があります。 |
+
+本プラグインは `kotlin-android` を自ら適用せず、KGPのバージョンも固定しません。AGP・Gradle・（必要な場合の）KGPバージョンは、**利用するFlutterアプリ側**が決定します。`android.builtInKotlin=true` は、プラグイン内部ではなく**アプリの** `android/gradle.properties` に設定してください。
+
+**Flutter 3.50の場合**は、Androidビルド環境として **AGP 9.1.1以上、Gradle 9.3.1以上、JDK 17以上** が必要です。従来KGPを使用する場合はKGP 2.4.10以上が必要です。Flutter 3.50はAGP 10に未対応です。サンプルアプリはAGP 9.1.1 / Gradle 9.3.1 / `android.builtInKotlin=true` を使用するため、そのBuilt-in Kotlin構成でのビルドにはFlutter 3.47以降が必要であり、Flutter 3.50を主な検証対象とします。一方、**プラグイン自体の最低要件はFlutter 3.44**です。
+
+v0.0.4からの変更点：Flutter 3.41～3.43はv0.0.5のサポート対象外です。Dart API、Androidの広告機能、iOS SwiftPM/CocoaPods対応は変更しません。参考：[Flutter公式：プラグイン向け移行ガイド](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors)、[Flutter 3.50のAndroidツール要件](https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions)。
 
 Web、macOS、Windows、Linux には対応していません。
 
@@ -32,7 +48,7 @@ Web、macOS、Windows、Linux には対応していません。
 
 ```yaml
 dependencies:
-  flutter_imobile_bridge: ^0.0.3
+  flutter_imobile_bridge: ^0.0.5
 ```
 
 ```bash

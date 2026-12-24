@@ -19,12 +19,28 @@ Never commit or publish these files in this plugin repository or its pub.dev arc
 - `ImobileSdkAds.xcframework`
 - i-mobile SDK ZIP files, samples, or other vendor archives
 
-## Requirements
+## Requirements and compatibility (v0.0.5)
 
-- Android: minSdk 24, Java 17, Kotlin 2.2.x
-- iOS: 15.0+, Swift Package Manager (Flutter 3.44+) or CocoaPods
-- Dart SDK: `^3.11.0`
-- Flutter: `>=3.41.0` (Flutter 3.44+ recommended for SwiftPM)
+- **Flutter:** `>=3.44.0`
+- **Dart:** `^3.12.0` (Dart 3.12 or later, but below 4.0)
+- **Android:** minSdk 24, JDK 17 or later, Java and Kotlin JVM target 17
+- **iOS:** iOS 15.0+, Swift Package Manager or CocoaPods (unchanged)
+- **Native SDKs:** obtain the i-mobile Android/iOS SDKs separately; proprietary SDK binaries are not included
+
+### Android Kotlin compatibility
+
+The example also uses `android.newDsl=false` to retain compatibility with the legacy AGP DSL. This setting is independent of `android.builtInKotlin=true`.
+
+| Consuming app | Flutter | Android build requirements |
+| --- | --- | --- |
+| `android.builtInKotlin=false` (legacy compatibility) | 3.44+ | Use an AGP/Gradle/KGP combination supported by the app's Flutter version; Flutter manages the legacy KGP integration. |
+| `android.builtInKotlin=true` (built-in Kotlin) | 3.47+ | AGP 9+ and a matching Gradle version. The app and other plugins must also support built-in Kotlin. |
+
+This plugin no longer applies `kotlin-android` or pins a Kotlin Gradle Plugin version. The **consuming Flutter app** determines its AGP, Gradle and (when necessary) KGP versions. Setting `android.builtInKotlin=true` in the plugin itself is not required: configure it in your **app's** `android/gradle.properties`.
+
+For Flutter 3.50 specifically, the minimum Android build toolchain is **AGP 9.1.1, Gradle 9.3.1 and JDK 17**. If legacy KGP is applied, Flutter 3.50 requires KGP 2.4.10 or later. AGP 10 is not supported by Flutter 3.50. The plugin's example app uses AGP 9.1.1 / Gradle 9.3.1 and `android.builtInKotlin=true`, so its built-in Kotlin configuration requires Flutter 3.47+; Flutter 3.50 is the primary validation target. The **plugin** minimum remains Flutter 3.44.
+
+Upgrading from v0.0.4: Flutter 3.41–3.43 are no longer supported by v0.0.5. There are no changes to the Dart API, Android ad functionality, iOS SwiftPM or CocoaPods support. See the [Flutter plugin migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors) and [Flutter 3.50 Android toolchain requirements](https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions).
 
 Web, macOS, Windows, and Linux are not supported.
 
@@ -32,7 +48,7 @@ Web, macOS, Windows, and Linux are not supported.
 
 ```yaml
 dependencies:
-  flutter_imobile_bridge: ^0.0.3
+  flutter_imobile_bridge: ^0.0.5
 ```
 
 ```bash
