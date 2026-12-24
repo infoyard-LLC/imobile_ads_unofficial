@@ -1,3 +1,6 @@
+/// Platform view widget for showing i-mobile banner and inline ads.
+library;
+
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -6,8 +9,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+/// Displays an i-mobile banner or inline advertisement for a [spotId].
+///
+/// Uses an Android platform view on Android and a UIKit platform view on iOS.
+/// The surrounding layout must provide the space required by the ad format.
 class MobileAdWidget extends StatefulWidget {
+  /// Creates an ad view for the configured i-mobile [spotId].
   const MobileAdWidget({super.key, required this.spotId});
+
+  /// The i-mobile advertising spot to display in this view.
   final String spotId;
 
   @override
